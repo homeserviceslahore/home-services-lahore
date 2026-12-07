@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home Services Lahore</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f7f6;color:#222}
+header{background:#087f5b;color:white;padding:25px;text-align:center}
+.container{padding:20px;max-width:600px;margin:auto}
+h2{color:#087f5b}
+.service{background:white;padding:20px;margin:15px 0;border-radius:12px;text-align:center;box-shadow:0 2px 8px #ddd}
+button{background:#087f5b;color:white;border:0;padding:13px 20px;border-radius:8px;font-size:16px}
+</style>
+</head>
+<body>
+<header>
+<h1>Home Services Lahore</h1>
+<p>گھر کی ہر سروس اب آپ کے دروازے پر</p>
+</header>
+<div class="container">
+<h2>Our Services | ہماری خدمات</h2>
+<div class="service">
+<h3>⚡ Electrician</h3>
+<p>Electrician service in Lahore</p>
+<button onclick="book('Electrician')">Book Now</button>
+</div>
+<div class="service">
+<h3>🔧 Plumbing</h3>
+<p>Plumbing service in Lahore</p>
+<button onclick="book('Plumbing')">Book Now</button>
+</div>
+</div>
+<script>
+function book(service){
+let message="I want to book "+service+" service.";
+window.open("https://wa.me/923184652066?text="+encodeURIComponent(message));
+}
+</script>
+</body>
+</html>
