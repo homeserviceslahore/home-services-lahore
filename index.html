@@ -3,39 +3,126 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Home Services Lahore</title>
 <style>
-body{font-family:Arial;margin:0;background:#f4f7f6;color:#222}
-header{background:#087f5b;color:white;padding:25px;text-align:center}
-.container{padding:20px;max-width:600px;margin:auto}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f3f7f5;color:#222}
+header{background:#087f5b;color:white;text-align:center;padding:35px 15px}
+header h1{font-size:30px}
+.container{max-width:600px;margin:auto;padding:18px}
+.card{background:white;padding:20px;margin:18px 0;border-radius:14px;box-shadow:0 3px 12px #ddd}
 h2{color:#087f5b}
-.service{background:white;padding:20px;margin:15px 0;border-radius:12px;text-align:center;box-shadow:0 2px 8px #ddd}
-button{background:#087f5b;color:white;border:0;padding:13px 20px;border-radius:8px;font-size:16px}
+input,select,button{width:100%;padding:14px;margin:8px 0;border-radius:8px;font-size:16px}
+input,select{border:1px solid #ccc}
+button{background:#087f5b;color:white;border:0;font-weight:bold}
+button:active{background:#065f46}
+.lang{background:#064e3b;width:auto;padding:10px 20px}
+footer{text-align:center;padding:25px;background:#087f5b;color:white}
 </style>
 </head>
 <body>
+
 <header>
+<button class="lang" onclick="changeLang()">اردو / English</button>
 <h1>Home Services Lahore</h1>
 <p>گھر کی ہر سروس اب آپ کے دروازے پر</p>
 </header>
+
 <div class="container">
+
+<div class="card">
 <h2>Our Services | ہماری خدمات</h2>
-<div class="service">
 <h3>⚡ Electrician</h3>
 <p>Electrician service in Lahore</p>
-<button onclick="book('Electrician')">Book Now</button>
-</div>
-<div class="service">
+<button onclick="booking('Electrician')">Book Electrician</button>
+<hr>
 <h3>🔧 Plumbing</h3>
 <p>Plumbing service in Lahore</p>
-<button onclick="book('Plumbing')">Book Now</button>
+<button onclick="booking('Plumbing')">Book Plumbing</button>
 </div>
+
+<div class="card">
+<h2>Customer Registration</h2>
+<input id="cname" placeholder="Your Name">
+<input id="cphone" placeholder="Mobile Number">
+<input id="carea" placeholder="Your Lahore Area">
+<button onclick="customer()">Register Customer</button>
 </div>
+
+<div class="card">
+<h2>Worker Registration</h2>
+<input id="wname" placeholder="Worker Name">
+<input id="wphone" placeholder="Mobile Number">
+<select id="skill">
+<option value="Electrician">Electrician</option>
+<option value="Plumbing">Plumbing</option>
+</select>
+<input id="warea" placeholder="Your Area">
+<input id="exp" placeholder="Experience (Years)">
+<button onclick="worker()">Apply as Worker</button>
+<p>Worker registration requires Admin Approval.</p>
+</div>
+
+<div class="card">
+<h2>Book a Service</h2>
+<select id="service">
+<option>Electrician</option>
+<option>Plumbing</option>
+</select>
+<input id="bname" placeholder="Your Name">
+<input id="bphone" placeholder="Mobile Number">
+<input id="barea" placeholder="Your Area">
+<input id="problem" placeholder="Describe Your Problem">
+<button onclick="sendBooking()">Send Booking on WhatsApp</button>
+</div>
+
+</div>
+
+<footer>
+<p>Home Services Lahore</p>
+<p>Electrician | Plumbing</p>
+<p>Contact: 03184652066</p>
+</footer>
+
 <script>
-function book(service){
-let message="I want to book "+service+" service.";
-window.open("https://wa.me/923184652066?text="+encodeURIComponent(message));
+const admin="923184652066";
+
+function send(message){
+window.open("https://wa.me/"+admin+"?text="+encodeURIComponent(message),"_blank");
+}
+
+function booking(service){
+document.getElementById("service").value=service;
+document.getElementById("bname").scrollIntoView({behavior:"smooth"});
+}
+
+function customer(){
+let n=cname.value,p=cphone.value,a=carea.value;
+if(!n||!p||!a){alert("Please fill all fields");return;}
+send("CUSTOMER REGISTRATION\nName: "+n+"\nPhone: "+p+"\nArea: "+a);
+}
+
+function worker(){
+let n=wname.value,p=wphone.value,s=skill.value;
+let a=warea.value,e=exp.value;
+if(!n||!p||!a||!e){alert("Please fill all fields");return;}
+send("NEW WORKER APPLICATION\nName: "+n+"\nPhone: "+p+"\nSkill: "+s+"\nArea: "+a+"\nExperience: "+e+"\nPlease review and approve this worker.");
+alert("Application sent to Admin for approval.");
+}
+
+function sendBooking(){
+let n=bname.value,p=bphone.value,a= barea.value;
+let s=service.value,d=problem.value;
+if(!n||!p||!a){alert("Please fill all fields");return;}
+send("NEW SERVICE BOOKING\nService: "+s+"\nName: "+n+"\nPhone: "+p+"\nArea: "+a+"\nProblem: "+d);
+}
+
+let urdu=false;
+function changeLang(){
+urdu=!urdu;
+document.querySelector("header h1").innerText=urdu?"ہوم سروسز لاہور":"Home Services Lahore";
+document.querySelectorAll(".card h2")[0].innerText=urdu?"ہماری خدمات":"Our Services";
 }
 </script>
 </body>
