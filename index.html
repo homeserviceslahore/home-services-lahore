@@ -98,8 +98,8 @@ footer{text-align:center;padding:25px;background:#087f5b;color:white}
 const admin="923184652066";
 
 function send(message){
-window.open("https://wa.me/"+admin+"?text="+encodeURIComponent(message),"_blank");
-}
+window.location.href="https://wa.me/"+admin+"?text="+encodeURIComponent(message);
+
 
 function booking(service){
 document.getElementById("service").value=service;
